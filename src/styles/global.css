@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-accent: #b9698c;
+  --color-plum: #955370;
+  --color-ink: #0b0a0d;
+  --font-sans: 'Geist Variable', Arial, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+}
+
+:root {
+  --header: clamp(5.5rem, 7.4vw, 7.5rem);
+  --space: clamp(4rem, 7vw, 7rem);
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+}
+body { background: #faf9fa; }
+body:has(dialog[open]) { overflow: hidden; }
+::selection { color: white; background: var(--color-plum); }
+button, summary { cursor: pointer; }
+:focus-visible { outline: 3px solid #db90b2; outline-offset: 5px; }
+.wrap { width: min(84%, 80rem); margin-inline: auto; }
+.display {
+  font: italic 800 clamp(3rem, 5vw, 5rem)/.95 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -.025em;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  font-size: .79rem;
+  font-weight: 720;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+}
+.eyebrow::before {
+  content: '';
+  width: 1.4rem;
+  height: 1.05rem;
+  margin-left: .25rem;
+  background: repeating-linear-gradient(to right, var(--color-accent) 0 22%, transparent 22% 39%);
+  transform: skew(-25deg);
+}
+.cta, .text-link {
+  display: inline-flex; gap: 1.05rem; align-items: center; justify-content: center;
+  font-weight: 640; font-size: 1rem; letter-spacing: -.015em;
+  transition: background .2s, color .2s;
+}
+.cta { background: #a65479; padding: 1rem 1.65rem; border-radius: 999px; color: white; }
+.cta.cta-compact {
+  padding: .625rem 1.125rem;
+  min-height: 2.75rem;
+  gap: .625rem;
+  font-size: .9375rem;
+  line-height: 1.4;
+}
+.cta:hover { background: var(--color-plum); }
+.text-link { gap: .65rem; padding-block: .8rem; }
+.text-link:hover { color: var(--color-accent); }
+.cta svg, .text-link svg { transition: transform .2s; }
+.cta:hover svg, .text-link:hover svg { transform: translateX(3px); }
+.copy { color: #504b53; line-height: 1.72; font-size: clamp(1.02rem, 1.23vw, 1.16rem); }
+.copy p + p { margin-top: 1rem; }
+@media (max-width: 1000px) {
+  .wrap { width: 89%; }
+}
+@media (max-width: 760px) {
+  :root { --header: 4.8rem; }
+  .eyebrow { font-size: .7rem; }
+  .cta, .text-link { font-size: .93rem; }
+  .cta { padding: .92rem 1.3rem; gap: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}

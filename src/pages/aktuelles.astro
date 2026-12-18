@@ -1,0 +1,43 @@
+---
+import { ArrowRight } from 'lucide-astro';
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import PostMeta from '../components/PostMeta.astro';
+import { publishedPosts } from '../news';
+
+const news = await publishedPosts();
+---
+<Layout title="Aktuelles zum Jumping in Adelsdorf" description="Neuigkeiten von Anneka rund ums Jumping in Adelsdorf, Probestunden und Geschenkgutscheine.">
+  <PageIntro label="Aktuelles" lead="Was gibt’s" accent="Neues?">
+    Hier findest du Neuigkeiten zu meinen Jumping-Kursen und Ideen zum Verschenken.
+  </PageIntro>
+  <div class="wrap news">
+    {news.map(({id, data}) => (
+      <article>
+        <a href={`/aktuelles/${id}/`} aria-labelledby={`title-${id}`}>
+          <div>
+            <div class="text-plum"><PostMeta date={data.date} category={data.category} /></div>
+            <h2 class="display" id={`title-${id}`}>{data.title}</h2>
+            <p class="copy">{data.summary}</p>
+          </div>
+          <span class="text-link text-plum">Weiterlesen <ArrowRight size={20} /></span>
+        </a>
+      </article>
+    ))}
+    {news.length === 0 && <p class="copy">Gerade gibt es keine neuen Meldungen. <a class="underline" href="/kurse/">Hier erfährst du mehr über Jumping.</a></p>}
+  </div>
+</Layout>
+<style>
+  .news { padding-block: clamp(2.25rem, 3.75vw, 4rem); }
+  article + article { border-top: 1px solid #dcd7dc; margin-top: 2.25rem; padding-top: 2.25rem; }
+  article a { display: flex; align-items: center; justify-content: space-between; gap: 3rem; }
+  h2 { font-size: clamp(2.25rem, 3.55vw, 3.6rem); margin-block: .8rem 1rem; text-wrap: balance; }
+  .copy { max-width: 65ch; line-height: 1.55; }
+  .text-link { flex: none; }
+  article a:is(:hover, :focus-visible) h2 { color: var(--color-plum); }
+  article a:is(:hover, :focus-visible) :global(svg) { transform: translateX(4px); }
+  @media (max-width: 760px) {
+    article a { flex-direction: column; align-items: start; gap: .3rem; }
+    article + article { margin-top: 1.25rem; padding-top: 2rem; }
+  }
+</style>

@@ -1,0 +1,82 @@
+---
+import Dialog from './Dialog.astro';
+import { email } from '../data';
+
+const name = 'Anneka Strotmann';
+const street = 'Horbach 27A';
+const city = '96193 Wachenroth';
+const mail = 'mailto:' + email;
+---
+
+<Dialog id="impressum" title="Impressum" legal>
+  <div class="notice">
+    <h3>Anbieterin nach § 5 DDG und § 18 Abs. 1 MStV</h3>
+    <address>
+      {name}<br />
+      Freiberufliche Fitnesstrainerin<br />
+      {street}<br />
+      {city}<br />
+      Deutschland
+    </address>
+    <p>E-Mail <a href={mail}>{email}</a></p>
+
+    <h3>Berufshaftpflichtversicherung</h3>
+    <p>Barmenia Versicherungen<br />Barmenia-Allee 1, 42119 Wuppertal<br />Der Versicherungsschutz gilt in Deutschland.</p>
+
+    <h3>Fotos</h3>
+    <p>Alexander Kulla</p>
+  </div>
+</Dialog>
+
+<Dialog id="datenschutz" title="Datenschutz" legal>
+  <div class="notice">
+    <h3>Wer ist verantwortlich?</h3>
+    <address>
+      {name}<br />
+      {street}, {city}, Deutschland<br />
+      <a href={mail}>{email}</a>
+    </address>
+
+    <h3>Wenn du die Website besuchst</h3>
+    <p>Ich nutze GitHub Pages für das Hosting. Dein Browser übermittelt beim Abruf der Seite technische Daten an GitHub, darunter deine IP-Adresse, die angeforderte Datei, Zeitpunkt und Browserinformationen. Ohne diese Verbindung lässt sich die Seite nicht anzeigen.</p>
+    <p>Mein berechtigtes Interesse ist, die Website zuverlässig bereitzustellen und vor Angriffen zu schützen (Art. 6 Abs. 1 Buchst. f DSGVO). GitHub protokolliert IP-Adressen zu Sicherheitszwecken. Wie lange GitHub diese Daten speichert, richtet sich nach dem Sicherheitszweck und gesetzlichen Pflichten. Ich führe keine eigenen Zugriffsprotokolle.</p>
+    <p>Weitere Informationen findest du bei <a href="https://docs.github.com/de/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> und in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+
+    <h3>Cookies, Schriften und Karte</h3>
+    <p>Diese Website setzt keine eigenen Cookies und verwendet keine Analyse- oder Werbedienste. Bilder, Schriften und die Anfahrtskarte werden mit der Website geladen. Erst wenn du einen externen Link öffnest, stellt dein Browser eine Verbindung zum jeweiligen Anbieter her. Für die Anfahrt sind das <a href="https://policies.google.com/privacy?hl=de" rel="noreferrer">Google Maps</a> oder für den Kartennachweis die <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noreferrer">OpenStreetMap Foundation</a>.</p>
+
+    <h3>Kontakt, Kurse und Gutscheine</h3>
+    <p>Ein Klick auf einen E-Mail-Link öffnet dein E-Mail-Programm. Erst wenn du die Nachricht abschickst, erhalte ich deine E-Mail-Adresse, gegebenenfalls deinen Namen, den Nachrichtentext und mitgesendete Anhänge. Für den E-Mail-Verkehr nutze ich Microsoft Exchange. Microsoft verarbeitet dabei auch technische Versanddaten.</p>
+    <p>Bei Anfragen zu Terminen, Preisen, Probestunden, Anmeldungen und Gutscheinen nutze ich deine Angaben, um auf deinen Wunsch einen Vertrag vorzubereiten oder zu erfüllen (Art. 6 Abs. 1 Buchst. b DSGVO). Sonstige Nachrichten beantworte ich aus meinem berechtigten Interesse an der Kommunikation mit Interessierten (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
+    <p>Du entscheidest, ob du mir schreibst. Für eine Antwort brauche ich eine erreichbare E-Mail-Adresse und dein Anliegen. Ohne die nötigen Buchungsangaben kann ich eine Anmeldung oder Gutscheinbestellung nicht bearbeiten.</p>
+
+    <h3>Wie lange bleiben deine Nachrichten gespeichert?</h3>
+    <p>Ich lösche Anfragen, sobald sie abschließend geklärt sind und ich die Angaben nicht mehr für die Durchführung eines Vertrags benötige. Bei einem Rechtsstreit bewahre ich die dafür erforderlichen Angaben bis zur Klärung auf (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
+    <p>Soweit steuerliche Aufbewahrungspflichten gelten, bewahre ich Geschäftsbriefe in der Regel sechs Jahre und Buchungsbelege acht Jahre auf. Die Frist beginnt mit Ablauf des jeweiligen Kalenderjahrs (Art. 6 Abs. 1 Buchst. c DSGVO in Verbindung mit § 147 AO).</p>
+
+    <h3>Verarbeitung außerhalb des Europäischen Wirtschaftsraums</h3>
+    <p>Bei GitHub (GitHub B.V., Niederlande, und GitHub, Inc., USA) und Microsoft (Microsoft Ireland Operations Limited, Irland, und Microsoft Corporation, USA) können Daten auch außerhalb des Europäischen Wirtschaftsraums verarbeitet werden, insbesondere in den USA.</p>
+    <p>Für Übermittlungen an zertifizierte US-Unternehmen im Rahmen des EU-US Data Privacy Framework gilt der <a href="https://eur-lex.europa.eu/eli/dec_impl/2023/1795/oj?locale=de">Angemessenheitsbeschluss der EU-Kommission</a> (Art. 45 DSGVO). Für Länder ohne angemessenes Schutzniveau nutzen die Anbieter insbesondere <a href="https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj?locale=de">EU-Standardvertragsklauseln</a> (Art. 46 DSGVO). Angaben zu den Garantien findest du bei <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> und <a href="https://learn.microsoft.com/de-de/compliance/regulatory/offering-eu-model-clauses">Microsoft</a>. Eine Kopie der einschlägigen Garantien kannst du bei mir anfragen.</p>
+
+    <h3>Deine Rechte</h3>
+    <p>Du kannst Auskunft über deine Daten sowie unter den gesetzlichen Voraussetzungen Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen (Art. 15 bis 20 DSGVO). Schreib mir dazu an <a href={mail}>{email}</a>. Ich treffe keine automatisierten Entscheidungen über dich und erstelle keine Nutzerprofile.</p>
+    <div class="objection">
+      <h3>Dein Widerspruchsrecht nach Art. 21 DSGVO</h3>
+      <p>Wenn ich Daten aufgrund berechtigter Interessen verarbeite, kannst du aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit widersprechen. Eine E-Mail an <a href={mail}>{email}</a> genügt.</p>
+      <p>Ich beende dann die betroffene Verarbeitung, es sei denn, ich kann zwingende schutzwürdige Gründe nachweisen, die deine Interessen, Rechte und Freiheiten überwiegen, oder ich benötige die Daten, um Rechtsansprüche geltend zu machen, auszuüben oder zu verteidigen.</p>
+    </div>
+    <h3>Beschwerde bei einer Aufsichtsbehörde</h3>
+    <p>Wenn du einen Datenschutzverstoß vermutest, kannst du dich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere an deinem Wohnort, deinem Arbeitsplatz oder am Ort des vermuteten Verstoßes (Art. 77 DSGVO). Für mich ist das <a href="https://www.lda.bayern.de/de/beschwerde.html">Bayerische Landesamt für Datenschutzaufsicht</a> zuständig.</p>
+  </div>
+</Dialog>
+
+<style>
+  .notice { color: #39343c; }
+  h3 { font-weight: 700; color: var(--color-ink); line-height: 1.4; margin-bottom: .5rem; }
+  .notice > h3:not(:first-child), .objection { margin-top: 1.5rem; }
+  address { font-style: normal; }
+  address + p { margin-top: .5rem; }
+  a { color: #80415f; text-decoration: underline; text-underline-offset: .15em; }
+  a:hover { color: var(--color-ink); }
+  .objection { border-left: .2rem solid var(--color-plum); padding: 1rem; background: #f7eff3; }
+</style>

@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import anneka from '../assets/anneka.jpg';
+---
+<div class="portrait">
+  <Image src={anneka} alt="Anneka im Sportoutfit im Profil" loading="eager" fetchpriority="high"
+    width={1400} height={2000} fit="cover" position="left" quality={90} />
+  <svg class="paint" viewBox="0 0 700 1000" aria-hidden="true">
+    <defs>
+      <!-- Keep the diagonal strokes behind the figure, including the space inside the elbow. -->
+      <clipPath id="outline">
+        <path clip-rule="evenodd" d="M-500 0H1200V1200H-500Z
+          M220 250Q235 237 236 210L235 196 252 137 275 113 339 104 398 120 438 135 454 173 453 214 459 243 451 303 433 350 428 384
+          C446 402 479 414 489 451C508 498 545 496 565 576Q569 591 556 608Q513 684 430 733
+          C463 810 470 847 449 918L432 1050H146L197 833 199 801C169 795 155 781 169 746Q155 685 176 630L190 576Q145 521 204 459
+          C223 392 217 399 301 379L299 351Q295 324 253 324Q231 323 236 301L232 289 233 281 232 267Z
+          M444 522L421 546Q420 568 396 597L386 648Q399 693 416 697L454 653 491 578Z
+          M425 342L414 379 399 366Q374 343 391 304L412 270Z"/>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#outline)">
+      <image href="/brush.svg" x="-185" y="46" width="1090" height="868" />
+    </g>
+  </svg>
+</div>
+<style>
+  .portrait { position:absolute; width: auto; height: 126%; aspect-ratio: .7; left: min(74%, calc(50% + 24rem)); transform: translateX(-50%); top: 0; pointer-events: none; }
+  img { position: absolute; width: 100%; height: 100%; transform: scaleX(-1); filter: grayscale(1) brightness(2.12) contrast(1.08); mask-image: linear-gradient(90deg, transparent, black 14% 82%, transparent); }
+  .paint { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  @media (max-width: 1000px) {
+    .portrait { left: 78%; height: 115%; top: 5%; }
+  }
+  @media (max-width: 760px) {
+    .portrait { height: min(150vw, 43rem); left: 70%; top: 2rem; }
+  }
+</style>

@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowDown, ArrowRight } from 'lucide-astro';
+import Portrait from '../components/Portrait.astro';
+import Layout from '../layouts/Layout.astro';
+import { hasMultipleCourses } from '../data';
+import training from '../assets/training.jpeg';
+---
+<Layout title="Jumping in Adelsdorf – Group Fitness" description="Jumping mit Anneka im Center Stage in Adelsdorf oder online auf deinem eigenen Trampolin. Entdecke das Training zur Musik und frag nach einer Probestunde.">
+  <section class="hero relative isolate overflow-hidden bg-ink text-white">
+    <Portrait />
+    <div class="wrap relative">
+      <p class="eyebrow">Jumping in Adelsdorf</p>
+      <h1 class="display">Raus aus dem Alltag. <span class="text-accent">Rein in den Beat.</span></h1>
+      <p class="intro">Beim Jumping gibt die Musik den Takt vor. Auf dem Trampolin spornen wir uns gegenseitig zu Höchstleistungen an.</p>
+      <div class="actions flex items-center">
+        <a class="cta cta-compact" href="/kurse/">{hasMultipleCourses ? 'Kurse entdecken' : 'Zum Jumping'} <ArrowRight size={17}/></a>
+        <a class="text-link" href="#ueber-mich">Über mich <ArrowDown size={18}/></a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap about" id="ueber-mich">
+    <Image src={training} alt="Anneka beim Krafttraining mit Kurzhanteln" widths={[480, 720, 1110]} sizes="(max-width: 760px) 90vw, 40vw" />
+    <div>
+      <p class="eyebrow text-plum">Über mich</p>
+      <h2 class="display mt-5 mb-7" id="anneka">Hi, ich bin <span class="text-accent">Anneka.</span></h2>
+      <div class="copy">
+        <p>Group-Fitness-Trainerin und lizenzierte Personal Trainerin. Meine <a href="/kurse/#jumping">Jumping-Kurse</a> finden im <a href="/kurse/#center-stage">Center Stage in Adelsdorf</a> statt. Mit einem eigenen Trampolin kannst du auch online mitmachen.</p>
+        <p>Ich habe selbst eine ganze Weile gebraucht, bis mir Sport richtig Spaß gemacht hat.</p>
+        <p>Deshalb ist mir in meinen Kursen am wichtigsten, dass du Spaß hast. Wenn du dich schon auf die nächste Stunde freust, fällt es dir leichter, langfristig dranzubleiben und Schritt für Schritt deine Ziele zu erreichen.</p>
+        <p>Hast du Fragen zum Jumping oder möchtest du bei einer Probestunde mitmachen? Ich freue mich darauf, dich kennenzulernen!</p>
+      </div>
+      <button type="button" class="cta cta-compact mt-6" data-dialog="kontakt" aria-haspopup="dialog">Schreib mir <ArrowRight size={17}/></button>
+    </div>
+  </section>
+</Layout>
+<style>
+  .hero { display:flex; align-items:center; min-height:clamp(42rem, 53vw, 51rem); padding-block: calc(var(--header) + 2.5rem) 5rem; }
+  h1 { font-size: min(6vw, 5.75rem); line-height: .99; margin: 1.05rem 0 1.35rem -.03em; }
+  h1 span { display: block; font-size: 1.28em; letter-spacing: -.025em; }
+  .intro { font-size: clamp(1.05rem, 1.36vw, 1.28rem); color:#dedce0; max-width: 26em; line-height: 1.55; text-wrap:balance; }
+  .actions { margin-top: 2.1rem; gap: clamp(1.6rem, 2.8vw, 3rem); }
+  .actions .text-link:hover :global(svg) { transform:translateY(3px); }
+  .about { display:grid; grid-template-columns: 45% 1fr; gap: 8%; padding-block: var(--space); align-items:center; }
+  .about .copy a { color: var(--color-plum); text-decoration: underline; text-underline-offset: .18em; }
+  .about .copy a:hover { color: var(--color-ink); }
+  .about img { width:100%; height:100%; max-height: 31rem; object-fit:cover; object-position: 50% 24%; border-radius:1.15rem; filter:grayscale(1); }
+  @media(max-width: 1000px) {
+    .hero { min-height: 39rem; }
+    .hero::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg, var(--color-ink) 32%, transparent 58%); }
+    .hero .wrap { z-index:1; }
+    .intro { max-width: 47vw; }
+    .about { gap: 5%; }
+  }
+  @media(max-width:760px) {
+    .hero { padding: min(80vw, 22.5rem) 0 3.25rem; }
+    .hero::after { background:linear-gradient(transparent min(47vw,14rem), #0b0a0d99 min(80vw,22rem), var(--color-ink) min(119vw,33rem)); }
+    h1 { font-size: min(11.25vw, 4.5rem); margin-block: 1rem 1.45rem; }
+    .intro { max-width: 27em; font-size: 1rem; text-wrap: pretty; }
+    .actions { margin-top:1.5rem; gap: clamp(1rem, 6vw, 2rem); flex-wrap:wrap; }
+    .about { display:flex; flex-direction:column-reverse; gap:2rem; }
+    .about img { aspect-ratio: 1.15; }
+  }
+  @media(max-width:370px) {
+    .actions { gap: .85rem; }
+    .actions a { font-size: .85rem; gap: .45rem; }
+    .actions .cta { padding-inline: .9rem; }
+  }
+</style>

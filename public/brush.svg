@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1090" height="868" viewBox="0 0 1090 868" fill="#b9698c">
+  <defs>
+    <filter id="bristles" x="-10%" y="-30%" width="120%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency=".009 .48" numOctaves="3" seed="3" result="fibers"/>
+      <feDisplacementMap in="SourceGraphic" in2="fibers" scale="67" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="pigment" x1="0%" x2="95%" y1="100%" y2="0%">
+      <stop stop-color="#773858"/><stop offset=".42" stop-color="#a05174"/><stop offset="1" stop-color="#b9698c"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(543 460) rotate(-36)">
+    <g filter="url(#bristles)">
+      <path fill="url(#pigment)" d="M-609-16Q-160-137 590-121L501-107 629-105 568-95 610-84 565-72 643-66 594-52 612-35 569-14 630-12 522 6Q-133-20-626 89L-533 57-588 53-498 27-614 34-522 6Z"/>
+      <path d="M-462 120Q-87 23 630 28L524 40 581 45 438 65Q-91 46-462 120" opacity=".82"/>
+      <path d="M-588 155Q51 26 584 79L475 83 531 94 352 96Q-119 57-588 155" opacity=".5"/>
+      <path d="M-572-51Q-148-157 554-139L486-132Q-7-139-572-51" opacity=".85"/>
+      <path d="M-445-96Q-99-183 530-154Q-44-168-445-96" opacity=".6"/>
+    </g>
+    <g fill="none" stroke="#b9698c" stroke-width="1.5" opacity=".65">
+      <path d="M-595 163Q96 17 580 109M-487-92Q-174-173 514-166M-593 98Q-16-9 615 12M-601-27Q-66-161 592-122"/>
+      <path stroke-width="4" d="M-435 154Q-66 66 492 99M-313-109Q35-173 604-146"/>
+    </g>
+  </g>
+</svg>

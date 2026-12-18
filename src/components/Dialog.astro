@@ -1,0 +1,64 @@
+---
+import { X } from 'lucide-astro';
+interface Props { id: string; title: string; legal?: boolean; }
+const { id, title, legal } = Astro.props;
+---
+<dialog id={id} class:list={{ legal }} aria-labelledby={id + '-title'}>
+  <div class="heading">
+    <h2 class="display" id={id + '-title'}>{title}</h2>
+    <form method="dialog">
+      <button class="grid size-10 place-items-center rounded-full bg-gray-100 hover:bg-gray-200" aria-label="Schließen"><X size={20} /></button>
+    </form>
+  </div>
+  <slot />
+  {legal && <a class="fallback underline" href="#seitenende">Zurück zum Seitenende</a>}
+</dialog>
+<style>
+  dialog { width: min(32rem, 92%); margin: auto; padding: clamp(1.5rem, 5vw, 2.5rem); border-radius: 1.5rem; color: var(--color-ink); line-height: 1.65; }
+  dialog::backdrop { background: #070608b8; backdrop-filter: blur(6px); }
+  dialog :global(p + p) { margin-top: 1em; }
+  .heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1.5rem; }
+  h2 { font-size: min(9vw, 2.5rem); }
+  .legal { width: min(44rem, 94%); max-height: 88dvh; overflow-wrap: anywhere; }
+  .legal .heading { position: sticky; top: 0; background: white; padding-block: 1rem; margin-bottom: .5rem; }
+  .legal[open] { padding-top: 0; overscroll-behavior: contain; }
+  .fallback, .legal:not([open]) form { display: none; }
+  /* Fragment links keep both notices readable without JavaScript. */
+  .legal:target:not([data-modal]) { display: block; position: static; max-height: none; }
+  .legal:target:not([data-modal]) .fallback { display: inline-block; margin-top: 1.5rem; }
+</style>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-dialog]').forEach(button => {
+    const dialog = document.getElementById(button.dataset.dialog!) as HTMLDialogElement;
+    button.addEventListener('click', () => dialog.showModal());
+  });
+  document.querySelectorAll('dialog').forEach(dialog => {
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+  });
+
+  const notices = document.querySelectorAll<HTMLDialogElement>('dialog.legal');
+  function showNotice() {
+    for (const notice of notices) {
+      if (location.hash === '#' + notice.id) {
+        if (!notice.open) notice.showModal();
+        notice.scrollTop = 0;
+      } else if (notice.open) {
+        notice.close();
+      }
+    }
+  }
+  for (const notice of notices) {
+    notice.dataset.modal = '';
+    notice.addEventListener('close', () => {
+      if (location.hash === '#' + notice.id) {
+        history.replaceState(history.state, '', location.pathname + location.search);
+      }
+    });
+  }
+  window.addEventListener('hashchange', showNotice);
+  showNotice();
+</script>

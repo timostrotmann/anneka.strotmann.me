@@ -1,0 +1,50 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import { render } from 'astro:content';
+import { ArrowLeft, ArrowUpRight } from 'lucide-astro';
+import PageIntro from '../../components/PageIntro.astro';
+import PostMeta from '../../components/PostMeta.astro';
+import Layout from '../../layouts/Layout.astro';
+import { mailto } from '../../data';
+import { publishedPosts } from '../../news';
+
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  return posts.map(post => ({ params: { slug: post.id }, props: { post } }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { post } = Astro.props;
+const { title, date, category, summary, action, subject } = post.data;
+const { Content } = await render(post);
+---
+<Layout title={title} description={summary} published={date}>
+  <article>
+    <PageIntro lead={title}>
+      <a slot="label" href="/aktuelles/" class="inline-flex items-center gap-2 text-sm font-semibold hover:underline">
+        <ArrowLeft size={17} class="text-accent" /> Alle Beiträge
+      </a>
+      <PostMeta date={date} category={category} />
+    </PageIntro>
+    <div class="wrap body">
+      <div class="copy">
+        <Content />
+        {action && <a class="cta cta-compact mt-6" href={mailto(subject ?? title)}>{action} <ArrowUpRight size={17} /></a>}
+      </div>
+    </div>
+  </article>
+</Layout>
+<style>
+  .body { padding-block: clamp(2.25rem, 4vw, 4rem) var(--space); }
+  .copy { max-width: 66ch; }
+  .copy :global(h2), .copy :global(h3) {
+    color: var(--color-ink);
+    font-weight: 720;
+    font-size: 1.4em;
+    line-height: 1.2;
+    letter-spacing: -.025em;
+    margin-block: 1.5em .6em;
+  }
+  .copy :global(a:not(.cta)) { color: var(--color-plum); text-decoration: underline; }
+  .copy :global(ul), .copy :global(ol) { list-style: revert; padding-left: 1.4em; margin-block: 1em; }
+</style>

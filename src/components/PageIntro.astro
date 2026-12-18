@@ -1,0 +1,39 @@
+---
+interface Props { label?: string; lead: string; accent?: string }
+const { label, lead, accent } = Astro.props;
+---
+<section class:list={['bg-ink text-white', { post: !accent }]}>
+  <div class="wrap">
+    <slot name="label"><p class="eyebrow">{label}</p></slot>
+    <h1 class="display">{lead}{accent && <span class="text-accent"> {accent}</span>}</h1>
+    <div class="mt-3 max-w-xl text-base leading-normal text-balance text-zinc-300 md:text-lg"><slot /></div>
+  </div>
+</section>
+<style>
+  section {
+    padding-block: calc(var(--header) + clamp(1.25rem, 2vw, 2rem)) clamp(2rem, 3vw, 3rem);
+    background: var(--color-ink) url('/brush.svg') no-repeat right -8vw top 3vw / min(46vw, 46rem) auto;
+  }
+  h1 {
+    margin-top: .75rem;
+    font-size: clamp(3.5rem, 6.25vw, 6rem);
+  }
+  .post {
+    padding-block: calc(var(--header) + clamp(.75rem, 1.25vw, 1.25rem)) clamp(1.5rem, 2.1vw, 2rem);
+  }
+  .post h1 {
+    margin-top: .5rem;
+    max-width: 72%;
+    font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 1000px) {
+    section { background-position: right -18vw top 4rem; }
+  }
+  @media (max-width: 760px) {
+    section { background-image: none; }
+    h1 { font-size: min(11.75vw, 3.5rem); }
+    .post h1 { max-width: 100%; font-size: min(9vw, 2.75rem); }
+  }
+</style>

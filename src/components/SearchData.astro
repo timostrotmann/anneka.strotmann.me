@@ -1,0 +1,72 @@
+---
+import { courses, venue } from '../data';
+
+interface Props {
+  canonical: URL;
+  title: string;
+  description: string;
+  published?: Date;
+}
+
+const { canonical, title, description, published } = Astro.props;
+const home = new URL('/', canonical).href;
+const trainer = {
+  '@type': 'Person',
+  '@id': home + '#anneka',
+  name: 'Anneka',
+  jobTitle: 'Group-Fitness-Trainerin',
+  url: home,
+};
+const graph: Record<string, unknown>[] = [trainer];
+
+if (canonical.pathname === '/') {
+  graph.push({
+    '@type': 'WebSite',
+    name: 'Anneka',
+    url: home,
+    inLanguage: 'de-DE',
+    publisher: { '@id': trainer['@id'] },
+  });
+}
+
+if (canonical.pathname === '/kurse/') {
+  const { name, ...address } = venue;
+  const placeId = canonical.href + '#center-stage';
+  graph.push({
+    '@type': 'Place',
+    '@id': placeId,
+    name,
+    address: { '@type': 'PostalAddress', ...address, addressCountry: 'DE' },
+  });
+  for (const course of courses) {
+    graph.push({
+      '@type': 'Service',
+      name: course.name,
+      serviceType: course.serviceType,
+      url: canonical.href + '#' + course.id,
+      description: course.description + ' ' + course.location,
+      provider: { '@id': trainer['@id'] },
+      areaServed: venue.addressLocality,
+      availableChannel: {
+        '@type': 'ServiceChannel',
+        serviceLocation: { '@id': placeId },
+      },
+    });
+  }
+}
+
+if (published) {
+  graph.push({
+    '@type': 'BlogPosting',
+    headline: title,
+    description,
+    mainEntityOfPage: canonical.href,
+    datePublished: published.toISOString().slice(0, 10),
+    author: { '@id': trainer['@id'] },
+    inLanguage: 'de-DE',
+  });
+}
+
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
+---
+{graph.length > 1 && <script type="application/ld+json" set:html={json} />}

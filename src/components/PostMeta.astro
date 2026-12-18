@@ -1,0 +1,27 @@
+---
+interface Props { date: Date; category: string }
+const { date, category } = Astro.props;
+const formatted = date.toLocaleDateString('de-DE', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<div class="meta flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium">
+  <time datetime={date.toISOString().slice(0, 10)}>{formatted}</time>
+  <span class="category">{category}</span>
+</div>
+<style>
+  .category {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    font-size: .73rem;
+    font-weight: 720;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+  .category::before {
+    content: '';
+    width: .32rem;
+    height: .32rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+</style>

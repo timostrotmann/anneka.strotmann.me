@@ -1,0 +1,132 @@
+---
+import { ArrowUpRight, MapPin, Navigation, Plus } from 'lucide-astro';
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { centerStageAddress, courses, hasMultipleCourses, mailto, venue } from '../data';
+
+const list = new Intl.ListFormat('de');
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(centerStageAddress)}`;
+const routeUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(centerStageAddress)}`;
+const courseNames = list.format(courses.map(course => course.name));
+const title = hasMultipleCourses ? 'Group-Fitness-Kurse in Adelsdorf' : 'Jumping-Kurse in Adelsdorf und online';
+const description = hasMultipleCourses
+  ? `Entdecke ${courseNames} im Center Stage in Adelsdorf. Frag nach Terminen, Preisen und einer Probestunde.`
+  : 'So läuft dein Jumping-Kurs im Center Stage in Adelsdorf oder online ab. Erfahre, was du brauchst, und frag nach Terminen, Preisen und einer Probestunde.';
+---
+<Layout title={title} description={description}>
+  <PageIntro label="Group Fitness" lead={hasMultipleCourses ? 'Kurse in' : 'Jumping in'} accent="Adelsdorf.">
+    {hasMultipleCourses
+      ? 'Wir trainieren im Center Stage. Beim Jumping kannst du auch online mitmachen.'
+      : 'Trainiere mit mir im Center Stage oder mach online auf deinem eigenen Trampolin mit.'}
+  </PageIntro>
+  {courses.map(course => (
+    <article class="wrap" id={course.id}>
+      <div>
+        <p class="eyebrow text-plum">{course.focus}</p>
+        <h2 class="display mt-4">{course.name}</h2>
+      </div>
+      <div class="copy">
+        <p>{course.description}</p>
+        <div class="mt-4">
+          {[
+            { question: 'Wo findet der Kurs statt?', answer: course.location, address: centerStageAddress },
+            { question: 'Was muss ich mitbringen?', answer: list.format(course.bring) },
+            { question: course.question, answer: course.starter },
+          ].map(({ question, answer, address }) => (
+            <details>
+              <summary class="flex items-center justify-between gap-6 py-2 font-semibold text-ink">
+                {question}
+                <Plus class="shrink-0 text-plum" size={22} aria-hidden="true" />
+              </summary>
+              <div class="pb-3">
+                <p>{answer}</p>
+                {address && (
+                  <a class="mt-1 inline-flex items-center gap-2 text-plum underline underline-offset-4 hover:text-ink"
+                    href={mapsUrl} target="_blank" rel="noopener noreferrer">
+                    <MapPin size={18} class="shrink-0" aria-hidden="true" />
+                    <span>{address}<span class="sr-only"> in Google Maps öffnen (neuer Tab)</span></span>
+                  </a>
+                )}
+              </div>
+            </details>
+          ))}
+        </div>
+        <a class="cta cta-compact mt-6" aria-label={course.name + ' – Termine & Preise anfragen'} href={mailto(course.name + ' – Termine, Preise und Probestunde')}>
+          Termine &amp; Preise anfragen <ArrowUpRight size={17}/>
+        </a>
+      </div>
+    </article>
+  ))}
+  <section class="directions" id="center-stage" aria-labelledby="venue-name">
+    <div class="wrap">
+      <div>
+        <p class="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-plum">
+          <MapPin size={18} aria-hidden="true" /> Anfahrt
+        </p>
+        <h2 id="venue-name" class="mt-3 text-3xl font-bold tracking-tight lg:text-4xl">{venue.name}</h2>
+        <a class="mt-2 inline-block font-medium text-plum underline underline-offset-4 hover:text-ink"
+          href={mapsUrl} target="_blank" rel="noopener noreferrer">
+          {centerStageAddress}<span class="sr-only"> in Google Maps öffnen (neuer Tab)</span>
+        </a>
+        <p class="copy mt-4 text-pretty">Hier treffen wir uns zum Training. Von Höchstadt an der Aisch oder Forchheim kommst du über die B 470 nach Adelsdorf.</p>
+        <a class="cta cta-compact mt-5" href={routeUrl} target="_blank" rel="noopener noreferrer">
+          <Navigation size={16} aria-hidden="true" /> Route planen<span class="sr-only"> mit Google Maps (neuer Tab)</span>
+        </a>
+      </div>
+      <div class="map">
+        <a class="map-link" href={mapsUrl} target="_blank" rel="noopener noreferrer"
+          aria-label={`${venue.name} in Google Maps öffnen (neuer Tab)`}>
+          <img src="/adelsdorf.svg" alt="" width="660" height="324" loading="lazy" />
+          <MapPin class="pin" size={46} fill="currentColor" stroke="white" stroke-width={1.5} aria-hidden="true" />
+        </a>
+        <a href="https://www.openstreetmap.org/copyright" class="credit">© OpenStreetMap-Mitwirkende</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+<style>
+  article { display: grid; grid-template-columns: 2fr 3fr; gap: 5%; padding-block: clamp(3rem,5vw,5rem); }
+  article + article { border-top: 1px solid #dcd7dc; }
+  details[open] summary :global(svg) { transform:rotate(45deg); }
+  summary::-webkit-details-marker { display:none; }
+  .cta { background: var(--color-plum); }
+  .cta:hover { background:var(--color-ink); }
+  .directions { background: #f3e9ee; padding-block: clamp(2.5rem, 4vw, 4rem); }
+  .directions .wrap { display: grid; grid-template-columns: 43fr 51fr; gap: 6%; align-items: center; }
+  .directions .cta { background: var(--color-ink); }
+  .directions .cta:hover { background: var(--color-plum); }
+  .map { position: relative; }
+  .map-link {
+    display: block;
+    overflow: hidden;
+    border-radius: 1.15rem;
+    border: 3px solid white;
+    box-shadow: 0 6px 24px #44243712;
+  }
+  .map-link img { width: 100%; height: clamp(14rem, 21vw, 20rem); object-fit: cover; }
+  .map-link :global(.pin) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -95%);
+    color: var(--color-plum);
+    filter: drop-shadow(0 3px 4px #391a2a55);
+    transition: color .2s;
+  }
+  .map-link:hover :global(.pin) { color: var(--color-ink); }
+  .credit {
+    position: absolute;
+    bottom: 3px;
+    right: 3px;
+    background: #fffffff2;
+    border-radius: .5rem 0 1rem 0;
+    font-size: .6875rem;
+    padding: .2rem .75rem;
+  }
+  .credit:hover { text-decoration: underline; }
+  @media(max-width:760px){
+    article, .directions .wrap { grid-template-columns: 1fr; gap:1.5rem; }
+    .map-link img { height: clamp(12rem, 48vw, 18rem); }
+    .map-link :global(.pin) { width: 36px; height: 36px; }
+  }
+</style>
