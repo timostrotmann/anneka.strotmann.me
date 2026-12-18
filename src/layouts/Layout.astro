@@ -21,6 +21,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} | Anneka</title>
     <meta name="description" content={description} />
+    {canonical.pathname === '/' && (
+      <meta name="google-site-verification" content="buyTYpIjJMvjhZqLMIvjyEYtWulpk3fuyvjOvIdt4wY" />
+    )}
     <meta name="theme-color" content="#0a090c" />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
